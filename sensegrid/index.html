@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SenseGrid - Environmental Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-top-right"></div>
+    <div class="bg-glow glow-bottom-left"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="4" width="24" height="24" rx="6" fill="url(#gradient-logo)" />
+                    <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="gradient-logo" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#818cf8" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                Sense<span class="gradient-text">Grid</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#impact" class="nav-link">Impact</a>
+                <a href="#data" class="nav-link">Live Data</a>
+                <a href="auth.html" class="nav-link">Log In</a>
+                <a href="auth.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header style="padding-top: 160px; padding-bottom: 100px; text-align: center;">
+        <div class="container">
+            <div class="animate-fade-up">
+                <div
+                    style="display: inline-block; padding: 4px 16px; background: rgba(56, 189, 248, 0.1); border-radius: 99px; color: var(--accent-primary); font-weight: 500; font-size: 0.875rem; margin-bottom: 24px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    ✨ AI-Powered Environmental Monitoring
+                </div>
+                <h1 style="margin-bottom: 24px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                    Crowdsourcing the Future of<br>
+                    <span class="gradient-text">Environmental Intelligence</span>
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 1.25rem; max-width: 600px; margin: 0 auto 40px;">
+                    Join thousands of citizens monitoring air quality, temperature, and noise in real-time. Together, we
+                    build smarter, healthier cities.
+                </p>
+                <div style="display: flex; gap: 16px; justify-content: center;">
+                    <a href="auth.html?mode=register" class="btn btn-primary"
+                        style="padding: 12px 32px; font-size: 1.125rem;">Join the Network</a>
+                    <a href="#demo" class="btn btn-glass" style="padding: 12px 32px; font-size: 1.125rem;">View Live
+                        Map</a>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 100px;">
+                <div class="glass-card">
+                    <h3 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 8px;">10k+</h3>
+                    <p style="color: var(--text-secondary);">Active Sensors</p>
+                </div>
+                <div class="glass-card">
+                    <h3 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 8px;">50+</h3>
+                    <p style="color: var(--text-secondary);">Cities Covered</p>
+                </div>
+                <div class="glass-card">
+                    <h3 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 8px;">1M+</h3>
+                    <p style="color: var(--text-secondary);">Data Points</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" style="padding: 100px 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Why SenseGrid?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+                <div class="glass-card">
+                    <div
+                        style="width: 48px; height: 48px; background: rgba(56, 189, 248, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--accent-primary);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h4>Crowdsourced Data</h4>
+                    <p style="color: var(--text-secondary); margin-top: 12px;">Real-time observations from community
+                        members fill the gaps left by official monitoring stations.</p>
+                </div>
+                <div class="glass-card">
+                    <div
+                        style="width: 48px; height: 48px; background: rgba(129, 140, 248, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--accent-secondary);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z">
+                            </path>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h4>AI Predictions</h4>
+                    <p style="color: var(--text-secondary); margin-top: 12px;">Advanced machine learning models analyze
+                        pollution patterns to predict future air quality trends.</p>
+                </div>
+                <div class="glass-card">
+                    <div
+                        style="width: 48px; height: 48px; background: rgba(52, 211, 153, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: var(--accent-success);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 18l10-10 6 5 6-5"></path>
+                            <path d="M22 22H1"></path>
+                        </svg>
+                    </div>
+                    <h4>Actionable Insights</h4>
+                    <p style="color: var(--text-secondary); margin-top: 12px;">Visualize data through interactive maps
+                        and charts to make informed decisions about your environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 60px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center;">
+        <div class="container">
+            <p style="color: var(--text-tertiary);">&copy; 2026 SenseGrid. Empowering communities through data.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

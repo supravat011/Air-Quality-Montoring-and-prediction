@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - SenseGrid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo" style="margin-bottom: 32px;">
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="4" width="24" height="24" rx="6" fill="url(#gradient-logo)" />
+                    <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="gradient-logo" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#818cf8" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                Sense<span class="gradient-text">Grid</span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Overview
+                </a>
+                <a href="map.html" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    Live Map
+                </a>
+                <a href="analytics.html" class="sidebar-link active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="#" class="sidebar-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <div style="font-weight: 600;">John Doe</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Contributor</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 style="font-size: 1.75rem; margin-bottom: 8px;">Environmental Analytics</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 32px;">Insights derived from crowdsourced data and AI
+                models.</p>
+
+            <!-- Location Summary -->
+            <div class="glass-card" style="margin-bottom: 24px;">
+                <h3 style="margin-bottom: 16px;">Data Coverage</h3>
+                <div id="locationSummary" style="display: flex; flex-wrap: wrap; gap: 12px;">
+                    <div style="color: var(--text-tertiary);">Loading location data...</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px;">
+                <!-- Main Trend Chart -->
+                <div class="glass-card" style="grid-column: 1 / -1;">
+                    <h3 style="margin-bottom: 24px;">Air Quality Trends (7 Days)</h3>
+                    <div style="height: 300px;">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Distribution Chart -->
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 24px;">Pollutant Distribution</h3>
+                    <div style="height: 250px;">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- AI Anomaly Detection -->
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 24px;">AI Anomaly Detection</h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div
+                            style="padding: 16px; background: rgba(248, 113, 113, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-danger);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span style="font-weight: 600; color: var(--accent-danger);">High NO₂ Detected</span>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">2h ago</span>
+                            </div>
+                            <p style="font-size: 0.875rem; color: var(--text-secondary);">Unusual spike in Nitrogen
+                                Dioxide levels in Downtown area (0.15 ppm).</p>
+                        </div>
+
+                        <div
+                            style="padding: 16px; background: rgba(251, 191, 36, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-warning);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span style="font-weight: 600; color: var(--accent-warning);">Elevated Noise</span>
+                                <span style="font-size: 0.875rem; color: var(--text-secondary);">5h ago</span>
+                            </div>
+                            <p style="font-size: 0.875rem; color: var(--text-secondary);">Sustained noise levels above
+                                85dB reported near Industrial Zone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5001/api';
+
+        async function loadAnalytics() {
+            try {
+                // Fetch observations
+                const obsResponse = await fetch(`${API_URL}/observations?limit=100`);
+                const obsData = await obsResponse.json();
+                const observations = obsData.observations;
+
+                // Process data for charts
+                const airQualityObs = observations.filter(o => o.type === 'air_quality');
+
+                // Calculate trend data (last 7 days)
+                const trendData = calculateTrendData(airQualityObs);
+
+                // Calculate distribution
+                const distribution = calculateDistribution(airQualityObs);
+
+                // Initialize charts with real data
+                initTrendChart(trendData);
+                initDistributionChart(distribution);
+
+                // Show location summary
+                displayLocationSummary(observations);
+
+            } catch (error) {
+                console.error('Failed to load analytics:', error);
+                // Fallback to mock data
+                initCharts();
+            }
+        }
+
+        function calculateTrendData(observations) {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const now = new Date();
+            const data = new Array(7).fill(0);
+            const counts = new Array(7).fill(0);
+
+            observations.forEach(obs => {
+                const obsDate = new Date(obs.timestamp);
+                const daysDiff = Math.floor((now - obsDate) / (1000 * 60 * 60 * 24));
+
+                if (daysDiff < 7) {
+                    const index = 6 - daysDiff;
+                    data[index] += obs.value;
+                    counts[index]++;
+                }
+            });
+
+            // Calculate averages
+            return data.map((sum, i) => counts[i] > 0 ? Math.round(sum / counts[i]) : 0);
+        }
+
+        function calculateDistribution(observations) {
+            let good = 0, moderate = 0, unhealthy = 0;
+
+            observations.forEach(obs => {
+                if (obs.value <= 50) good++;
+                else if (obs.value <= 100) moderate++;
+                else unhealthy++;
+            });
+
+            const total = observations.length || 1;
+            return {
+                good: Math.round((good / total) * 100),
+                moderate: Math.round((moderate / total) * 100),
+                unhealthy: Math.round((unhealthy / total) * 100)
+            };
+        }
+
+        function initTrendChart(data) {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Avg AQI',
+                        data: data,
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#94a3b8' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initDistributionChart(distribution) {
+            const ctx = document.getElementById('distributionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Good', 'Moderate', 'Unhealthy'],
+                    datasets: [{
+                        data: [distribution.good, distribution.moderate, distribution.unhealthy],
+                        backgroundColor: ['#34d399', '#fbbf24', '#f87171'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function displayLocationSummary(observations) {
+            const locationMap = {};
+
+            observations.forEach(obs => {
+                const key = `${obs.latitude.toFixed(1)},${obs.longitude.toFixed(1)}`;
+                if (!locationMap[key]) {
+                    locationMap[key] = {
+                        lat: obs.latitude,
+                        lng: obs.longitude,
+                        count: 0
+                    };
+                }
+                locationMap[key].count++;
+            });
+
+            const container = document.getElementById('locationSummary');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            if (Object.keys(locationMap).length === 0) {
+                container.innerHTML = '<div style="color: var(--text-tertiary);">No observations yet. Submit data to see location coverage!</div>';
+                return;
+            }
+
+            Object.values(locationMap).forEach(loc => {
+                const cityName = getCityName(loc.lat, loc.lng);
+                const badge = document.createElement('div');
+                badge.style.cssText = 'padding: 8px 16px; background: rgba(56, 189, 248, 0.1); border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.2);';
+                badge.innerHTML = `
+                    <div style="font-weight: 600; color: var(--accent-primary);">${cityName}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">${loc.count} observations</div>
+                `;
+                container.appendChild(badge);
+            });
+        }
+
+        function getCityName(lat, lng) {
+            const cities = [
+                { name: 'New Delhi', lat: 28.6, lng: 77.2 },
+                { name: 'Mumbai', lat: 19.0, lng: 72.8 },
+                { name: 'Bangalore', lat: 12.9, lng: 77.5 },
+                { name: 'Kolkata', lat: 22.5, lng: 88.3 }
+            ];
+
+            let closest = cities[0];
+            let minDist = Math.abs(lat - closest.lat) + Math.abs(lng - closest.lng);
+
+            cities.forEach(city => {
+                const dist = Math.abs(lat - city.lat) + Math.abs(lng - city.lng);
+                if (dist < minDist) {
+                    minDist = dist;
+                    closest = city;
+                }
+            });
+
+            return minDist < 2 ? closest.name : `Area (${lat.toFixed(1)}°, ${lng.toFixed(1)}°)`;
+        }
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAnalytics();
+        });
+    </script>
+</body>
+
+</html>
